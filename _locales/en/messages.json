@@ -1,0 +1,5 @@
+{
+  "extName": {"message": "Claude Gateway Sidebar"},
+  "extDescription": {"message": "Chat in Chrome with the models from your local Claude Desktop Gateway, using your tabs, Cowork and Claude Code projects, and skills."},
+  "actionTitle": {"message": "Open Claude Gateway Sidebar"}
+}

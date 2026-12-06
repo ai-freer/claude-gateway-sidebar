@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Gateway Sidebar</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="options.css">
+  <script src="settings.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body class="options">
+  <main class="options-page">
+    <header class="options-head">
+      <img src="icons/icon-48.png" alt="" width="32" height="32">
+      <h1 data-i18n="settingsTitle">Settings and privacy</h1>
+      <button id="language-button" class="icon-button language-button" type="button" data-i18n-label="switchLanguage" aria-label="Switch language" title="Switch language"><span id="language-label">中</span></button>
+    </header>
+
+    <section class="options-section">
+      <h2 data-i18n="sharingSection">Page sharing</h2>
+      <label class="toggle-row">
+        <span>
+          <strong data-i18n="autoShareTitle">Share the current tab automatically</strong>
+          <span data-i18n="autoShareHelp">New chats start with the tab you're viewing. Turn off to share only tabs you add with @ or +.</span>
+        </span>
+        <input id="auto-share" type="checkbox" role="switch">
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong data-i18n="resendTitle">Resend pages when their text changes</strong>
+          <span data-i18n="resendHelp">Off: a page is sent once per chat, and again only after you open a different address. On: also resend when the text on the same page changes, which uses more tokens on live pages.</span>
+        </span>
+        <input id="resend-changed" type="checkbox" role="switch">
+      </label>
+    </section>
+
+    <section class="options-section">
+      <h2 data-i18n="notifySection">Notifications</h2>
+      <label class="toggle-row">
+        <span>
+          <strong data-i18n="notifyTitle">Notify me when a reply finishes in the background</strong>
+          <span data-i18n="notifyHelp">Shows a Chrome notification when a reply finishes while you're in another app or window. Click it to return to Chrome.</span>
+        </span>
+        <input id="notify-done" type="checkbox" role="switch">
+      </label>
+      <span id="notify-status" class="options-status" role="status"></span>
+    </section>
+
+    <section class="options-section">
+      <h2 data-i18n="blockedSection">Never share automatically</h2>
+      <p class="options-help" data-i18n="blockedHelp">These sites are never shared on their own. You can still share one on purpose with @ or +. Add one site per line; *.example.com also covers its subdomains.</p>
+      <textarea id="blocked-sites" rows="10" spellcheck="false"></textarea>
+      <div class="options-actions">
+        <button id="save-sites" class="text-button primary" type="button" data-i18n="saveSites">Save list</button>
+        <button id="reset-sites" class="text-button" type="button" data-i18n="resetSites">Restore defaults</button>
+        <span id="sites-status" class="options-status" role="status"></span>
+      </div>
+    </section>
+
+    <section class="options-section">
+      <h2 data-i18n="chromeSection">Chrome permissions</h2>
+      <p class="options-help" data-i18n="chromeHelp">Chrome controls which sites any extension can read. To stop Gateway from reading a site at all, open the extension details and set Site access to "On specific sites" or add the site under "Site settings".</p>
+      <div class="access-row">
+        <span><strong data-i18n="accessTabGroups">Tab group names</strong><span id="tab-group-access-state"></span></span>
+        <button id="tab-group-access-remove" class="text-button" type="button" data-i18n="removeAccess" hidden>Remove access</button>
+      </div>
+      <div class="access-row">
+        <span><strong data-i18n="accessBrowsing">Bookmarks and history search</strong><span id="browsing-access-state"></span></span>
+        <button id="browsing-access-remove" class="text-button" type="button" data-i18n="removeAccess" hidden>Remove access</button>
+      </div>
+      <div class="options-actions">
+        <button id="open-extension" class="text-button" type="button" data-i18n="openExtensionDetails">Open extension details</button>
+      </div>
+    </section>
+
+    <section class="options-section">
+      <h2 data-i18n="historySection">Chat history</h2>
+      <p class="options-help" data-i18n="historyHelp">Chats are stored only in this Chrome profile. Older chats keep your messages and answers but drop large attached page and project text.</p>
+      <div class="options-actions">
+        <button id="clear-history" class="text-button danger" type="button" data-i18n="clearHistory">Clear chat history</button>
+        <span id="history-status" class="options-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Gateway Sidebar</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="options.css">
+  <script src="i18n.js" defer></script>
+  <script src="project-folders.js" defer></script>
+  <script src="project-access.js" defer></script>
+</head>
+<body class="options">
+  <main class="options-page">
+    <header class="options-head">
+      <img src="icons/icon-48.png" alt="" width="32" height="32">
+      <h1 data-i18n="manageProjectFolders">Project folder access</h1>
+      <button id="back" class="text-button" type="button" data-i18n="backToChat">Back to chat</button>
+    </header>
+    <section class="options-section">
+      <h2 id="project"></h2>
+      <p class="options-help" data-i18n="folderAccessHelp"></p>
+      <div id="folders"></div>
+      <p id="notice" class="options-help" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

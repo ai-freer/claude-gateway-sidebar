@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Gateway Sidebar</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="settings.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="project-folders.js" defer></script>
+  <script src="markdown.js" defer></script>
+  <script src="panel.js" defer></script>
+  <script src="page-tools.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="toolbar">
+      <div class="mode-switch" role="tablist" data-i18n-label="modeLabel" aria-label="Mode">
+        <button class="mode-tab" type="button" role="tab" data-mode="cowork" aria-selected="true">Cowork</button>
+        <button class="mode-tab" type="button" role="tab" data-mode="code" aria-selected="false" tabindex="-1">Code</button>
+      </div>
+      <button id="language-button" class="icon-button language-button" type="button" data-i18n-label="switchLanguage" aria-label="Switch language" title="Switch language"><span id="language-label">中</span></button>
+      <button id="history-button" class="icon-button" type="button" data-i18n-label="chatHistory" aria-label="Chat history" title="Chat history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4"/><path d="M12 8v4.2l2.8 1.8"/></svg>
+      </button>
+      <button id="new-chat" class="icon-button" type="button" data-i18n-label="newChat" aria-label="New chat" title="New chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 0-7 11.9L4 20l4.1-1A8 8 0 1 0 12 4z"/><path d="M12 8.8v6.4M8.8 12h6.4"/></svg>
+      </button>
+      <div class="menu-anchor">
+        <button id="more-button" class="icon-button" type="button" data-i18n-label="moreOptions" aria-label="More options" title="More options" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="dot" cx="12" cy="5.5" r="1.3"/><circle class="dot" cx="12" cy="12" r="1.3"/><circle class="dot" cx="12" cy="18.5" r="1.3"/></svg>
+        </button>
+        <div id="more-menu" class="menu align-right" role="menu" hidden>
+          <button id="refresh-models" type="button" role="menuitem" data-i18n="refreshAll">Refresh models and projects</button>
+          <button id="open-settings" type="button" role="menuitem" data-i18n="settingsMenu">Settings and privacy</button>
+          <button id="clear-history" type="button" role="menuitem" class="danger" data-i18n="clearHistory">Clear chat history</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="chat-view" class="view">
+      <div id="title-row" class="title-row" hidden>
+        <div class="menu-anchor">
+          <button id="title-button" class="title-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="title-menu">
+            <span id="chat-title"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+          <div id="title-menu" class="menu" role="menu" hidden>
+            <button id="export-chat" type="button" role="menuitem" data-i18n="exportChat">Export as Markdown</button>
+            <button id="delete-chat" type="button" role="menuitem" data-i18n="deleteChat">Delete chat</button>
+          </div>
+        </div>
+      </div>
+      <main id="conversation" data-i18n-label="conversation" aria-label="Conversation">
+        <div id="empty" class="empty">
+          <div class="welcome">
+            <img src="icons/claude-spark.svg" alt="" width="34" height="34">
+            <h1 data-i18n="welcome">How can I help you today?</h1>
+          </div>
+          <div class="tips">
+            <p id="tips-label" class="tips-label">Try asking</p>
+            <ul id="tips" class="tips-list"></ul>
+            <p class="hint"><span data-i18n="hintType">Type</span> <kbd>@</kbd> <span data-i18n="hintTabs">to add tabs</span> · <kbd>/</kbd> <span data-i18n="hintSkills">for skills</span> · <kbd>Shift</kbd>+<kbd>Enter</kbd> <span data-i18n="hintNewline">for a new line</span></p>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section id="history-view" class="view" hidden>
+      <div class="history-head">
+        <button id="history-back" class="icon-button" type="button" data-i18n-label="backToChat" aria-label="Back to chat" title="Back to chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <h2 data-i18n="chats">Chats</h2>
+      </div>
+      <ul id="history-list"></ul>
+      <p id="history-empty" class="history-empty" data-i18n="noChats" hidden>No saved chats yet.</p>
+    </section>
+
+    <footer class="composer-wrap">
+      <p id="status" role="status"></p>
+      <div id="onboarding" class="onboarding" hidden>
+        <p data-i18n="onboardingText">Gateway sends the page you're viewing to your model when you send a message. Sensitive sites like banks and password managers are never shared automatically.</p>
+        <div class="onboarding-actions">
+          <button id="onboarding-keep" class="text-button primary" type="button" data-i18n="onboardingKeep">Got it</button>
+          <button id="onboarding-off" class="text-button" type="button" data-i18n="onboardingOff">Only share when I ask</button>
+          <button id="onboarding-settings" class="text-button" type="button" data-i18n="settingsMenu">Settings and privacy</button>
+        </div>
+      </div>
+      <p id="sharing-note" class="sharing-note" hidden></p>
+      <form id="composer" class="composer">
+        <div id="sharing" class="sharing" hidden>
+          <div class="sharing-head">
+            <button id="sharing-toggle" class="sharing-toggle" type="button" aria-expanded="false">
+              <span id="sharing-icons" class="sharing-icons"></span>
+              <span id="sharing-label" class="sharing-label"></span>
+              <svg class="sharing-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg>
+            </button>
+            <button id="sharing-remove" class="chip-remove" type="button" data-i18n-label="stopSharing" aria-label="Stop sharing" title="Stop sharing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            </button>
+          </div>
+          <ul id="sharing-list" class="sharing-list" hidden></ul>
+        </div>
+        <div id="picker" class="menu picker" hidden>
+          <label id="picker-search-row" class="menu-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+            <input id="picker-search" type="search" autocomplete="off" data-i18n-label="search" aria-label="Search">
+          </label>
+          <div id="picker-list" class="picker-list" role="listbox"></div>
+          <button id="tab-group-names" class="text-button" type="button" data-i18n="showTabGroupNames" hidden>Show Chrome group names</button>
+          <button id="browsing-access" class="text-button" type="button" data-i18n="searchBrowsing" hidden>Search bookmarks and history</button>
+        </div>
+        <div id="project-files" class="project-files" hidden></div>
+        <ul id="contexts" class="contexts" data-i18n-label="attachedContext" aria-label="Attached context" hidden></ul>
+        <textarea id="prompt" rows="1" maxlength="16000" placeholder="Write a message, @ for tabs, / for skills" data-i18n-placeholder="placeholder" data-i18n-label="message" aria-label="Message"></textarea>
+        <div class="composer-bar">
+          <div class="menu-anchor">
+            <button id="plus-button" class="icon-button" type="button" data-i18n-label="addContent" aria-label="Add content" title="Add content" aria-haspopup="menu" aria-expanded="false" aria-controls="plus-menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+            </button>
+            <div id="plus-menu" class="menu opens-up" role="menu" hidden>
+              <button id="add-page" type="button" role="menuitem" data-icon="page"><span data-i18n="addPage">Add current page</span></button>
+              <button id="add-screenshot" type="button" role="menuitem" data-icon="screenshot"><span data-i18n="addScreenshot">Capture current tab</span></button>
+              <button id="page-actions" type="button" role="menuitem" data-icon="pointer"><span data-i18n="pageActions">Act on current tab</span></button>
+              <button id="add-tabs" type="button" role="menuitem" data-icon="tab"><span data-i18n="addTabs">Add tabs</span><kbd>@</kbd></button>
+              <button id="add-gateway-project" type="button" role="menuitem" data-icon="project"><span data-i18n="chooseProject">Choose project</span></button>
+              <button id="add-skills" type="button" role="menuitem" data-icon="skill"><span data-i18n="skills">Skills</span><kbd>/</kbd></button>
+              <button id="add-files" type="button" role="menuitem" data-icon="file"><span data-i18n="uploadFiles">Upload files</span></button>
+              <button id="add-project" type="button" role="menuitem" data-icon="folder"><span data-i18n="uploadFolder">Upload folder</span></button>
+            </div>
+          </div>
+          <div class="menu-anchor model-anchor">
+            <button id="model-button" class="model-button" type="button" data-i18n-label="model" aria-label="Model" aria-haspopup="listbox" aria-expanded="false" aria-controls="model-menu" disabled>
+              <span id="model-name">Loading models…</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </button>
+            <div id="model-menu" class="menu opens-up align-right model-menu" hidden>
+              <label class="menu-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+                <input id="model-search" type="search" placeholder="Search models" autocomplete="off" data-i18n-placeholder="searchModels" data-i18n-label="searchModels" aria-label="Search models" data-autofocus>
+              </label>
+              <div id="model-list" class="model-list" role="listbox" data-i18n-label="models" aria-label="Models"></div>
+            </div>
+          </div>
+          <button id="send" class="send-button" type="submit" data-i18n-label="send" aria-label="Send message" title="Send message" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5v-13M6.5 11 12 5.5l5.5 5.5"/></svg>
+          </button>
+          <button id="stop" class="send-button" type="button" data-i18n-label="stop" aria-label="Stop response" title="Stop response" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="dot" x="7.5" y="7.5" width="9" height="9" rx="1.5"/></svg>
+          </button>
+        </div>
+      </form>
+      <input id="file-input" type="file" multiple hidden>
+      <input id="folder-input" type="file" webkitdirectory hidden>
+    </footer>
+  </div>
+  <dialog id="page-tool-dialog" class="page-tool-dialog" aria-labelledby="page-tool-title">
+    <div class="page-tool-heading">
+      <h2 id="page-tool-title"></h2>
+      <button id="page-tool-close" class="icon-button" type="button" data-icon="close" data-i18n-label="close" aria-label="Close"></button>
+    </div>
+    <p id="page-tool-site" class="page-tool-site"></p>
+    <div id="capture-preview" hidden>
+      <img id="capture-image" alt="Screenshot">
+      <p data-i18n="screenshotPrivacy">The screenshot is attached to your draft and is sent only when you send the message. Use an image-capable model.</p>
+      <button id="capture-attach" class="text-button primary" type="button" data-i18n="attachScreenshot">Attach screenshot</button>
+    </div>
+    <div id="page-action-form" hidden>
+      <p data-i18n="pageActionHelp">Choose a visible control or ask the selected model to suggest one step. The page may react to clicks or field changes.</p>
+      <label for="page-action-task" data-i18n="pageActionTask">What should happen? (Optional)</label>
+      <input id="page-action-task" maxlength="800" autocomplete="off">
+      <button id="page-action-suggest" class="text-button" type="button" data-i18n="pageActionSuggest">Suggest with model</button>
+      <label for="page-action-target" data-i18n="pageActionTarget">Page control</label>
+      <select id="page-action-target"></select>
+      <label id="page-action-value-label" for="page-action-value" data-i18n="pageActionValue">Text to enter</label>
+      <textarea id="page-action-value" rows="2" maxlength="2000" autocomplete="off"></textarea>
+      <label id="page-action-option-label" for="page-action-option" data-i18n="pageActionOption">Option to select</label>
+      <select id="page-action-option"></select>
+      <p id="page-action-review"></p>
+      <button id="page-action-apply" class="text-button primary" type="button" data-i18n="pageActionApply">Confirm and run</button>
+    </div>
+    <section id="page-action-plan" hidden>
+      <p data-i18n="pagePlanHelp">Review the proposed actions and values. Confirm each step to apply it.</p>
+      <ol id="page-plan-steps" class="page-plan-steps" tabindex="-1"></ol>
+      <button id="page-plan-apply" class="text-button primary" type="button"></button>
+      <button id="page-plan-rescan" class="text-button" type="button" data-i18n="pagePlanRescan" hidden>Check for new controls</button>
+      <div id="page-plan-destination" tabindex="-1" hidden>
+        <p id="page-plan-destination-url"></p>
+        <button id="page-plan-follow" class="text-button primary" type="button" data-i18n="pagePlanFollow">Read this page and continue</button>
+      </div>
+    </section>
+    <p id="page-tool-status" role="status"></p>
+  </dialog>
+</body>
+</html>

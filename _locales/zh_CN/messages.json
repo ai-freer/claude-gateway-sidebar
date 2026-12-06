@@ -1,0 +1,5 @@
+{
+  "extName": {"message": "Claude Gateway Sidebar"},
+  "extDescription": {"message": "在 Chrome 里用本机 Claude Desktop Gateway 的模型聊天，可结合标签页、Cowork 与 Claude Code 项目和 Skills。"},
+  "actionTitle": {"message": "打开 Claude Gateway Sidebar"}
+}
