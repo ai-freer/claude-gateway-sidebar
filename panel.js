@@ -129,7 +129,7 @@ function controls() {
   elements.send.disabled = blocked || !ready || !elements.prompt.value.trim();
   elements.send.hidden = busy;
   elements.stop.hidden = !busy;
-  for (const id of ["new-chat", "history-button", "delete-chat", "export-chat", "plus-button"]) {
+  for (const id of ["new-chat", "history-button", "delete-chat", "desktop-draft", "export-chat", "plus-button"]) {
     elements[id].disabled = blocked;
   }
   for (const button of document.querySelectorAll(".tip, .chip-remove, .preview-project")) {
@@ -1539,6 +1539,61 @@ async function deleteChat() {
   newChat();
 }
 
+function desktopDraft() {
+  const omitted = t("omitted");
+  // Count UTF-16 units conservatively and keep both ends of a long message.
+  function clip(value, limit) {
+    if (value.length <= limit) return value;
+    const half = Math.floor((limit - omitted.length - 2) / 2);
+    return [value.slice(0, half), omitted, value.slice(-half)].join("\n").toWellFormed();
+  }
+
+  const header = [t("desktopIntro"), session.project?.name, ...session.skills.map(skill => skill.name)]
+    .filter(Boolean).join(" · ");
+  const next = elements.prompt.value.trim();
+  const footer = next ? clip(t("desktopNext") + "\n" + next, 5000) : "";
+  const history = [];
+  const sources = [];
+  session.turns.forEach((turn, index) => {
+    const user = turn.role === "user";
+    const content = turn.content || "";
+    const message = user ? (turn.text || content) : content;
+    history.push((user ? t("exportYou") : (turn.model || "Claude")) + "\n" + message);
+    if (user && content.startsWith(message) && content.length > message.length) {
+      sources.push("#" + (Math.floor(index / 2) + 1) + " " + content.slice(message.length).trim());
+    }
+  });
+  const intro = clip(header, 600);
+  const available = 12000 - intro.length - footer.length - 8;
+  const references = sources.length ? clip(t("desktopReferences") + "\n" + sources.join("\n"), Math.floor(available / 3)) : "";
+  const budget = available - references.length;
+  const recent = [];
+  let remaining = budget;
+  for (let i = history.length - 1; i >= 0; i--) {
+    // Reserve room for the question paired with the latest answer.
+    const limit = i === history.length - 1 && i > 0 ? Math.floor(budget * 0.7) : remaining;
+    if (remaining < omitted.length + 64) {
+      recent.unshift(omitted);
+      break;
+    }
+    const entry = clip(history[i], Math.min(limit, remaining - omitted.length - 4));
+    recent.unshift(entry);
+    remaining -= entry.length + 2;
+  }
+  return [intro, recent.join("\n\n"), references, footer].filter(Boolean).join("\n\n");
+}
+
+async function continueInDesktop() {
+  closeMenus();
+  try {
+    const result = await native({op: "desktopDraft", prompt: desktopDraft()});
+    if (result.type !== "opened") throw new Error(result.message);
+    status(L("desktopOpened"), true);
+  } catch (error) {
+    status(connectionError(error.message));
+  }
+}
+
 function exportChat() {
   closeMenus();
   if (!session.turns.length) return;
@@ -1873,6 +1928,7 @@ elements["new-chat"].addEventListener("click", newChat);
 elements["history-button"].addEventListener("click", showHistory);
 elements["history-back"].addEventListener("click", showChat);
 elements["delete-chat"].addEventListener("click", deleteChat);
+elements["desktop-draft"].addEventListener("click", continueInDesktop);
 elements["export-chat"].addEventListener("click", exportChat);
 elements["language-button"].addEventListener("click", () => setLanguage(language === "zh" ? "en" : "zh"));
 for (const button of document.querySelectorAll(".mode-tab")) {

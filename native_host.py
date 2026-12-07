@@ -6,6 +6,7 @@ import json
 import os
 import re
 import struct
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -68,6 +69,7 @@ MESSAGES = {
         "skill_unreadable": "无法读取所选 Skill。",
         "bad_projects": "项目参数无效。",
         "bad_mode": "未知模式。",
+        "desktop_failed": "无法打开 Claude Desktop 草稿，请检查客户端是否已安装。",
         "not_sse": "Gateway 没有返回 Anthropic SSE 流。",
         "event_too_large": "Gateway 返回的单条事件过大。",
         "bad_event": "Gateway 事件格式异常。",
@@ -94,6 +96,7 @@ MESSAGES = {
         "skill_unreadable": "Couldn't read the selected skill.",
         "bad_projects": "Invalid project selection.",
         "bad_mode": "Unknown mode.",
+        "desktop_failed": "Could not open a Claude Desktop draft. Check that the app is installed.",
         "not_sse": "The Gateway didn't return an Anthropic SSE stream.",
         "event_too_large": "The Gateway returned an event that is too large.",
         "bad_event": "The Gateway returned a malformed event.",
@@ -725,6 +728,19 @@ def handle(request, library=LIBRARY):
     mode = request.get("mode", "cowork")
     if mode not in MODES:
         raise GatewayError("bad_mode")
+    if operation == "desktopDraft":
+        prompt = request.get("prompt")
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 12000:
+            raise GatewayError("bad_messages")
+        url = f"claude://{mode}/new?q={urllib.parse.quote(prompt, safe='')}"
+        opened = subprocess.run(
+            ["/usr/bin/open", "-b", "com.anthropic.claudefordesktop", url],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        if opened.returncode:
+            raise GatewayError("desktop_failed")
+        yield {"type": "opened"}
+        return
     if operation == "catalog":
         projects, plugins = catalog(library, mode)
         yield {
