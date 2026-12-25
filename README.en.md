@@ -27,4 +27,4 @@ Cowork discovery relies on internal Desktop directory layouts, which can vary by
 
 The first-run sidebar offers manual-only page sharing. Automatic sharing is enabled by default until you opt out. The extension sends selected context to your local Gateway, which may forward it to your chosen model provider. Chrome stores chats and some text attachments locally.
 
-Project-owned code is [MIT licensed](LICENSE). The Claude name and Spark belong to Anthropic. Third-party marks are outside the scope of the MIT license.
+Project-owned code is licensed under [MITNC v1.0](LICENSE) (MIT + NO CLAUDE License, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`). The full text is in [LICENSE](LICENSE) or at [MITNC v1.0](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE). The Claude name and Spark belong to Anthropic. Third-party marks are outside the scope of the MITNC license.

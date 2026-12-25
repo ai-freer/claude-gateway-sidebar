@@ -57,4 +57,4 @@
 
 扩展无需构建。运行 `python3 -B -m unittest discover -p test_native_host.py` 验证 Native Host。
 
-项目自有代码采用 [MIT](LICENSE) 许可证。Claude 名称和 Claude Spark 标志归 Anthropic 所有。界面中的 Spark 源自 [Anthropic 媒体素材](https://www.anthropic.com/press-kit)，第三方标志不属于本项目的 MIT 授权范围。
+项目自有代码采用 [MITNC v1.0](LICENSE)（MIT + NO CLAUDE License，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）许可证。完整文本见 [LICENSE](LICENSE) 或 [MITNC v1.0](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。Claude 名称和 Claude Spark 标志归 Anthropic 所有。界面中的 Spark 源自 [Anthropic 媒体素材](https://www.anthropic.com/press-kit)，第三方标志不属于本项目的 MITNC 授权范围。
